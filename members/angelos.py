@@ -1,4 +1,4 @@
 name="ANGELOS KAZOURIS"
 background="Banking and Financial Management"
 goal="Learning about Computer Science"
-print("Το όνομα μου είναι {Angelos Kazouris},το υπόβαθρο μου είναι {Banking and Financial Management},και θέλω να μάθω {Learning about Computer Science})
+print(f"Το όνομά μου είναι {name}, το υπόβαθρό μου είναι {background}, και θέλω να μάθω {goal}.")
