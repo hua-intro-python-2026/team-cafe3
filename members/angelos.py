@@ -4,7 +4,7 @@ goal="Learning about Computer Science"
 print(f"Το όνομά μου είναι {name}, το υπόβαθρό μου είναι {background}, και θέλω να μάθω {goal}.")
 
 
-def is_open(current_hour):
+def is_open(hour):
     """Ελέγχει αν η καφετέρια είναι ανοιχτή βάσει της τρέχουσας ώρας.
 
     Ωράριο λειτουργίας:
@@ -18,9 +18,9 @@ def is_open(current_hour):
     open_afternoon = 18
     close_afternoon = 22
 
-    if open_morning <= current_hour <= close_morning:
+    if open_morning <= hour <= close_morning:
         return True
-    elif open_afternoon <= current_hour <= close_afternoon:
+    elif open_afternoon <= hour <= close_afternoon:
         return True
     else:
         return False
