@@ -3,4 +3,14 @@ import csv
 
 def load_records(path):
     """Return the records in the CSV file at path; skip rows whose numbers cannot be converted."""
-    ...
+    orders = []
+    with open(path, encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            try:
+                row["quantity"] = int(row["quantity"])
+                row["price"] = float(row["price"])
+            except ValueError:
+                                continue
+            orders.append(row)
+        return orders
+            
