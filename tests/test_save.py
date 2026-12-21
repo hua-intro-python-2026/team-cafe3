@@ -1,3 +1,5 @@
+import pytest
+
 from app.storage import save_records
 
 
@@ -36,3 +38,12 @@ def test_save_records_utf8_and_overwrite(tmp_path):
       "item,quantity,price",
       "καφές,3,1.8",
   ]
+  import pytest
+
+
+def test_save_records_invalid_path():
+  with pytest.raises(FileNotFoundError):
+    save_records(
+        [{"item": "coffee", "quantity": 1, "price": 1.0}],
+        "/invalid_folder/records.csv",
+    )
