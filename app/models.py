@@ -4,11 +4,14 @@ class Order:
     def __init__(self, item, quantity,price):
         """ ΑΠΟΘΗΚΕΥΟΝΑΤΙ ΟΙ 3 ΜΕΤΑΒΛΗΤΕΣ ΚΑΙ ΕΜΦΑΝΙΖΕΙ
   VALUEERROR ΑΝ Η ΠΟΣΟΤΗΤΑ ΕΙΝΑΙ ΙΣΗ Ή ΜΙΚΡΟΤΤΕΡΗ ΑΠΟ 0 """
+        if quantity <= 0:
+                raise ValueError("H ΠΟΣΟΤΗΤΑ ΠΡΕΠΕΙ ΝΑ ΕΙΝΑΙ ΜΕΓΑΛΥΤΕΡΗ ΑΠΟ 0")
+        if price < 0:
+                raise ValueError("H ΤΙΜΗ ΔΕΝ ΠΡΕΠΕΙ ΝΑ ΕΙΝΑΙ ΑΡΝΗΤΙΚΗ ")
         self.item = item
         self.quantity = quantity
         self.price = price
-        if quantity <= 0:
-            raise ValueError("H ΠΟΣΟΤΗΤΑ ΕΙΝΑΙ ΑΡΝΗΤΙΚΗ")
+        
         
     def total(self):
         """ ΕΠΙΣΤΡΕΦΕΙ ΤΟ ΣΥΝΟΛΟ (ΠΟΣΟΤΗΤΑ Χ ΤΙΜΗ) """
